@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Ibrar Cloth House</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">Ibrar Cloth House</div><div class="thread"></div></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand-name"><img src="assets/logo.png" alt="Ibrar Cloth House logo" class="brand-logo-img">Ibrar <span>Cloth House</span></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html?category=men">Men</a></li>
+        <li><a href="products.html?category=women">Women</a></li>
+        <li><a href="products.html?category=kids">Kids</a></li>
+        <li><a href="products.html?category=Blankets">Blankets</a></li>
+        <li><a href="products.html?category=bedsheets">Bed Sheets</a></li>
+        <li><a href="brands.html">Brands</a></li>
+        <li><a href="products.html?filter=new">New Arrivals</a></li>
+        <li><a href="products.html?filter=sale">Sale</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <input type="text" id="search-input" placeholder="Search products…">
+      <a href="wishlist.html" class="icon-btn">♡<span class="badge" id="wish-count">0</span></a>
+      <a href="cart.html" class="icon-btn">🛍<span class="badge" id="cart-count">0</span></a>
+      <a href="account.html" class="icon-btn" id="account-nav-link" title="Login / Sign Up">👤</a>
+      <a href="admin/index.html" class="icon-btn" title="Admin Login">🛠</a>
+      <button class="hamburger">☰</button>
+    </div>
+  </div>
+</header>
+
+<section id="pd-root">
+  <div class="container">
+    <p>Loading product…</p>
+  </div>
+</section>
+
+<section style="background:var(--ivory-dim);">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:20px;">
+      <span class="eyebrow">You may also like</span>
+      <h2>Related Products</h2>
+    </div>
+    <div class="product-grid" id="related-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-name" style="color:var(--ivory); margin-bottom:14px;">Ibrar <span style="color:var(--gold-bright)">Cloth House</span></div>
+        <p style="color:rgba(247,243,236,0.6); max-width:320px; font-size:0.88rem;">Premium ready-to-wear for the whole family — quality fabric, honest pricing, local craftsmanship.</p>
+        <div class="social-row"><a href="#">f</a><a href="#">ig</a><a href="#">wa</a></div>
+      </div>
+      <div><h5>Quick Links</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="products.html">Shop All</a></li>
+        <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="track-order.html">Track Order</a></li>
+      </ul></div>
+      <div><h5>Categories</h5><ul>
+        <li><a href="products.html?category=men">Men's Clothing</a></li>
+        <li><a href="products.html?category=women">Women's Clothing</a></li>
+        <li><a href="products.html?category=kids">Kids Clothing</a></li>
+      </ul></div>
+      <div><h5>Brands</h5><ul>
+        <li><a href="brands.html">All Brands</a></li>
+        <li><a href="products.html?brand=Khaadi">Khaadi</a></li>
+        <li><a href="products.html?brand=Outfitters">Outfitters</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ibrar Cloth House. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/product-detail.js"></script>
+</body>
+</html>

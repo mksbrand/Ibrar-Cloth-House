@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Ibrar Cloth House</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-shell">
+  <div class="login-orbit"></div>
+  <div class="login-card" style="max-width:440px;">
+    <div class="login-crest">IC</div>
+    <div class="brand-name" style="margin-bottom:6px; justify-content:center;">Ibrar <span>Cloth House</span></div>
+    <p class="login-sub">Sign in to track your orders, or create a new account.</p>
+
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Log In</div>
+      <div class="auth-tab" id="tab-signup-btn" onclick="switchAuthTab('signup')">Sign Up</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-panel active" id="panel-login">
+      <div class="form-field">
+        <label>Username</label>
+        <input type="text" id="li-username" placeholder="Your username" onkeydown="if(event.key==='Enter') tryLogin()" autofocus>
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" id="li-password" placeholder="Your password" onkeydown="if(event.key==='Enter') tryLogin()">
+      </div>
+      <p id="login-error" class="login-error"></p>
+      <button class="btn btn-primary btn-block" onclick="tryLogin()">Log In</button>
+      <p style="margin-top:16px; text-align:center;"><a href="forgot-password.html" class="auth-link">Forgot password?</a></p>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="auth-panel" id="panel-signup">
+      <div class="form-field">
+        <label>Full Name</label>
+        <input type="text" id="su-name" placeholder="Your full name">
+      </div>
+      <div class="form-field">
+        <label>Contact Number</label>
+        <input type="tel" id="su-phone" placeholder="03xx-xxxxxxx">
+      </div>
+      <div class="form-field">
+        <label>Username</label>
+        <input type="text" id="su-username" placeholder="Choose a username">
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" id="su-password" placeholder="Choose a password">
+      </div>
+      <div class="form-field">
+        <label>Confirm Password</label>
+        <input type="password" id="su-confirm" placeholder="Re-enter your password" onkeydown="if(event.key==='Enter') trySignup()">
+      </div>
+      <p id="signup-error" class="login-error"></p>
+      <button class="btn btn-primary btn-block" onclick="trySignup()">Create Account</button>
+    </div>
+
+    <p style="margin-top:24px;"><a href="index.html" style="font-size:0.82rem; color:var(--stone);">← Back to store</a></p>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  const redirectTarget = new URLSearchParams(location.search).get("redirect");
+
+  // Already logged in? Skip straight through.
+  if(Auth.isLoggedIn()){
+    window.location.href = redirectTarget === "cart" ? "cart.html" : "my-orders.html";
+  }
+
+  function switchAuthTab(name){
+    document.getElementById("tab-login-btn").classList.toggle("active", name==="login");
+    document.getElementById("tab-signup-btn").classList.toggle("active", name==="signup");
+    document.getElementById("panel-login").classList.toggle("active", name==="login");
+    document.getElementById("panel-signup").classList.toggle("active", name==="signup");
+  }
+
+  function showAuthError(id, msg){
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add("show");
+  }
+
+  function tryLogin(){
+    const username = document.getElementById("li-username").value;
+    const password = document.getElementById("li-password").value;
+    const result = Auth.login(username, password);
+    if(result.ok){
+      window.location.href = redirectTarget === "cart" ? "cart.html" : "my-orders.html";
+    }else{
+      showAuthError("login-error", result.error);
+    }
+  }
+
+  function trySignup(){
+    const result = Auth.signup({
+      name: document.getElementById("su-name").value,
+      phone: document.getElementById("su-phone").value,
+      username: document.getElementById("su-username").value,
+      password: document.getElementById("su-password").value,
+      confirm: document.getElementById("su-confirm").value
+    });
+    if(result.ok){
+      window.location.href = redirectTarget === "cart" ? "cart.html" : "my-orders.html";
+    }else{
+      showAuthError("signup-error", result.error);
+    }
+  }
+</script>
+</body>
+</html>

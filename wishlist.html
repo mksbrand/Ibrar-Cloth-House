@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Wishlist — Ibrar Cloth House</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">Ibrar Cloth House</div><div class="thread"></div></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand-name"><img src="assets/logo.png" alt="Ibrar Cloth House logo" class="brand-logo-img">Ibrar <span>Cloth House</span></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html?category=men">Men</a></li>
+        <li><a href="products.html?category=women">Women</a></li>
+        <li><a href="products.html?category=kids">Kids</a></li>
+        <li><a href="products.html?category=Blankets">Blankets</a></li>
+        <li><a href="products.html?category=bedsheets">Bed Sheets</a></li>
+        <li><a href="brands.html">Brands</a></li>
+        <li><a href="products.html?filter=new">New Arrivals</a></li>
+        <li><a href="products.html?filter=sale">Sale</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <input type="text" id="search-input" placeholder="Search products…">
+      <a href="wishlist.html" class="icon-btn">♡<span class="badge" id="wish-count">0</span></a>
+      <a href="cart.html" class="icon-btn">🛍<span class="badge" id="cart-count">0</span></a>
+      <a href="account.html" class="icon-btn" id="account-nav-link" title="Login / Sign Up">👤</a>
+      <a href="admin/index.html" class="icon-btn" title="Admin Login">🛠</a>
+      <button class="hamburger">☰</button>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="section-head" style="text-align:left; margin-bottom:30px;">
+      <span class="eyebrow">Saved for later</span>
+      <h2>Your Wishlist</h2>
+    </div>
+    <div class="product-grid" id="wishlist-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Ibrar Cloth House. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const wish = DB.getWishlist();
+  const items = wish.map(id => DB.getProduct(id)).filter(Boolean);
+  document.getElementById("wishlist-grid").innerHTML = items.length ? items.map(productCardHTML).join("") : `
+    <div class="empty-state" style="grid-column:1/-1;">
+      <div class="icon">♡</div>
+      <h3>Your wishlist is empty</h3>
+      <p>Tap the heart on any product to save it here.</p>
+      <a href="products.html" class="btn btn-primary" style="margin-top:16px;">Browse Products</a>
+    </div>`;
+</script>
+</body>
+</html>

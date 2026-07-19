@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Order — Ibrar Cloth House</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">Ibrar Cloth House</div><div class="thread"></div></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand-name"><img src="assets/logo.png" alt="Ibrar Cloth House logo" class="brand-logo-img">Ibrar <span>Cloth House</span></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html?category=men">Men</a></li>
+        <li><a href="products.html?category=women">Women</a></li>
+        <li><a href="products.html?category=kids">Kids</a></li>
+        <li><a href="products.html?category=Blankets">Blankets</a></li>
+        <li><a href="products.html?category=bedsheets">Bed Sheets</a></li>
+        <li><a href="brands.html">Brands</a></li>
+        <li><a href="products.html?filter=new">New Arrivals</a></li>
+        <li><a href="products.html?filter=sale">Sale</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <input type="text" id="search-input" placeholder="Search products…">
+      <a href="wishlist.html" class="icon-btn">♡<span class="badge" id="wish-count">0</span></a>
+      <a href="cart.html" class="icon-btn">🛍<span class="badge" id="cart-count">0</span></a>
+      <a href="account.html" class="icon-btn" id="account-nav-link" title="Login / Sign Up">👤</a>
+      <a href="admin/index.html" class="icon-btn" title="Admin Login">🛠</a>
+      <button class="hamburger">☰</button>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container" style="max-width:760px;">
+    <div class="section-head reveal">
+      <span class="eyebrow">Order Status</span>
+      <h2>Track Your Order</h2>
+      <p>Paste your Order ID below (it looks like <strong>ORD1784461166938</strong>) to see its current status.</p>
+    </div>
+
+    <div class="contact-form-card reveal" style="margin-bottom:30px;">
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <input type="text" id="to-order-id" placeholder="e.g. ORD1784461166938" style="flex:1; min-width:220px; padding:12px 16px; border:1px solid rgba(28,27,25,0.18); border-radius:6px;">
+        <button class="btn btn-primary" onclick="trackOrder()">Track Order</button>
+      </div>
+    </div>
+
+    <div id="track-result"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Ibrar Cloth House. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const STATUS_STEPS = ["Pending","Processing","Shipped","Delivered"];
+
+  function trackOrder(){
+    const raw = document.getElementById("to-order-id").value.trim();
+    const id = raw.toUpperCase();
+    const resultBox = document.getElementById("track-result");
+    if(!id){
+      resultBox.innerHTML = `<div class="empty-state"><div class="icon">📦</div><h3>Enter an Order ID</h3><p>Paste the Order ID from your My Orders page or order confirmation.</p></div>`;
+      return;
+    }
+    const order = DB.getOrders().find(o => o.id.toUpperCase() === id);
+    if(!order){
+      resultBox.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><h3>Order not found</h3><p>Double-check the Order ID and try again, or <a href="contact.html" style="color:var(--maroon); font-weight:600;">contact us</a> for help.</p></div>`;
+      return;
+    }
+
+    const cancelled = order.status === "Cancelled";
+    const stepIndex = STATUS_STEPS.indexOf(order.status);
+
+    resultBox.innerHTML = `
+      <div class="order-card reveal">
+        <div class="order-card-head">
+          <div>
+            <div class="order-card-id">${order.id}</div>
+            <div class="order-card-date">${new Date(order.date).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})}</div>
+          </div>
+          <span class="status-pill status-${order.status.toLowerCase()}">${order.status}</span>
+        </div>
+
+        ${cancelled ? `<p style="color:var(--maroon); margin-bottom:16px;">This order was cancelled. If this is unexpected, please contact us.</p>` : `
+        <div class="order-track-steps" style="display:flex; justify-content:space-between; margin-bottom:24px; position:relative;">
+          ${STATUS_STEPS.map((s,i) => `
+            <div style="text-align:center; flex:1; position:relative; z-index:1;">
+              <div style="width:26px; height:26px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700;
+                background:${i<=stepIndex ? "var(--success)" : "rgba(28,27,25,0.12)"}; color:${i<=stepIndex ? "#fff" : "var(--stone)"};">
+                ${i<stepIndex ? "✓" : i+1}
+              </div>
+              <div style="font-size:0.75rem; color:${i<=stepIndex ? "var(--charcoal)" : "var(--stone)"}; font-weight:${i===stepIndex?"700":"400"};">${s}</div>
+            </div>`).join("")}
+        </div>`}
+
+        <div style="border-top:1px solid rgba(28,27,25,0.08); padding-top:14px;">
+          ${order.items.map(item => {
+            const p = DB.getProduct(item.id);
+            return `<div class="order-item-row"><span>${p ? p.name : "Item"} ${item.size ? "("+item.size+")" : ""} × ${item.qty}</span></div>`;
+          }).join("")}
+        </div>
+        <div class="order-card-total"><span>Total</span><span>${formatPKR(order.total)}</span></div>
+        <p style="margin-top:16px; font-size:0.85rem; color:var(--stone);">Shipping to: ${order.customer.name}, ${order.customer.city}</p>
+      </div>`;
+  }
+
+  // Auto-run if an order id was passed in via ?order=
+  (function(){
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get("order");
+    if(preset){
+      document.getElementById("to-order-id").value = preset;
+      window.addEventListener("DOMContentLoaded", trackOrder);
+    }
+  })();
+</script>
+</body>
+</html>

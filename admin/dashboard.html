@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Ibrar Cloth House</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <aside class="admin-side">
+    <div class="brand-name">Ibrar <span style="color:var(--gold-bright)">Admin</span></div>
+    <div class="admin-side-links">
+      <a href="#" class="active" data-tab="overview" onclick="showTab('overview', event)"><span class="ai">📊</span>Overview</a>
+      <a href="#" data-tab="products" onclick="showTab('products', event)"><span class="ai">👕</span>Products</a>
+      <a href="#" data-tab="brands" onclick="showTab('brands', event)"><span class="ai">🏷️</span>Brands</a>
+      <a href="#" data-tab="orders" onclick="showTab('orders', event)"><span class="ai">📦</span>Orders</a>
+      <a href="#" data-tab="settings" onclick="showTab('settings', event)"><span class="ai">⚙️</span>Settings</a>
+    </div>
+    <div class="admin-side-bottom">
+      <a href="../index.html"><span class="ai">🏬</span>View Store</a>
+      <a href="#" onclick="logout()"><span class="ai">🚪</span>Log Out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div>
+        <h1 id="admin-page-title">Dashboard Overview</h1>
+        <p id="admin-page-sub" class="admin-page-sub">Welcome back — here's what's happening at Ibrar Cloth House.</p>
+      </div>
+      <div class="admin-topbar-right">
+        <span class="admin-date" id="admin-date"></span>
+        <div class="admin-avatar">IC</div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="tab-overview" class="admin-tab-panel">
+      <div class="stat-grid" id="stat-grid"></div>
+      <h3 style="margin-bottom:16px;">Recent Orders</h3>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="recent-orders-table">
+          <thead><tr><th>Item</th><th>Customer</th><th>City</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="tab-products" class="admin-tab-panel" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+        <input type="text" id="admin-search" placeholder="🔍  Search products…" class="admin-search-input" onkeyup="renderProductTable()">
+        <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Image</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th>New</th><th>Actions</th></tr></thead>
+          <tbody id="product-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BRANDS -->
+    <div id="tab-brands" class="admin-tab-panel" style="display:none;">
+      <div class="settings-card" style="margin-bottom:24px;">
+        <h3 class="settings-card-title">+ Add a New Brand</h3>
+        <p class="settings-card-desc">New brands appear instantly in the storefront's Brands page and product forms.</p>
+        <div class="add-brand-row">
+          <input type="text" id="nb-name" placeholder="Brand name (e.g. Chinyere)">
+          <input type="text" id="nb-logo" placeholder="Logo image URL (optional)">
+          <button class="btn btn-primary" onclick="addBrandRow()">Add Brand</button>
+        </div>
+      </div>
+      <h3 style="margin-bottom:6px;">Manage Brands</h3>
+      <p class="admin-page-sub" style="margin-bottom:16px;">Toggle a brand off when it's out of stock — it disappears from the storefront until switched back on.</p>
+      <div class="brand-admin-grid" id="brand-admin-grid"></div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="tab-orders" class="admin-tab-panel" style="display:none;">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Item</th><th>Customer</th><th>Phone</th><th>City</th><th>Qty</th><th>Total</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="orders-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="tab-settings" class="admin-tab-panel" style="display:none;">
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3 class="settings-card-title">🔒 Change Admin Password</h3>
+          <p class="settings-card-desc">Enter your current password to unlock the change form — or use the secret override code if you've forgotten it.</p>
+
+          <div id="pw-step-1">
+            <div class="form-field">
+              <label>Current Password <span style="font-weight:400; color:var(--stone);">or Secret Code</span></label>
+              <input type="password" id="pw-current" placeholder="Enter current password or secret code" onkeydown="if(event.key==='Enter') verifyCurrentPassword()">
+            </div>
+            <p id="pw-verify-error" class="login-error" style="text-align:left;">That password / code doesn't match. Try again.</p>
+            <button class="btn btn-primary" onclick="verifyCurrentPassword()">Verify</button>
+          </div>
+
+          <div id="pw-step-2" style="display:none;">
+            <div class="settings-unlocked-badge">✓ Verified — set your new password below</div>
+            <div class="form-grid-2">
+              <div class="form-field"><label>New Password</label><input type="password" id="pw-new" placeholder="At least 4 characters"></div>
+              <div class="form-field"><label>Confirm New Password</label><input type="password" id="pw-confirm" placeholder="Repeat new password"></div>
+            </div>
+            <p id="pw-update-error" class="login-error" style="text-align:left;">Passwords don't match or are too short.</p>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-outline" onclick="cancelPasswordChange()">Cancel</button>
+              <button class="btn btn-primary" onclick="updatePassword()">Update Password</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-card-title">💡 About the Secret Code</h3>
+          <p class="settings-card-desc">
+            If you ever forget the admin password, type the secret override code into the "Current Password" field above instead — it will unlock the change-password form just like the real password would.
+          </p>
+          <p class="settings-card-desc" style="margin-top:10px;">Keep this code private — anyone who knows it can reset the admin password.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Product Add/Edit Modal -->
+<div id="product-modal" class="admin-modal-overlay">
+  <div class="admin-modal">
+    <h3 id="modal-title" class="admin-modal-title">Add Product</h3>
+    <input type="hidden" id="pf-id">
+
+    <div class="form-field">
+      <label>Product Image</label>
+      <div class="image-upload-zone" id="image-drop-zone" onclick="document.getElementById('pf-img-file').click()">
+        <img id="pf-img-preview" style="display:none;">
+        <div id="image-upload-placeholder" class="image-upload-placeholder">
+          <span class="iu-icon">📷</span>
+          <span>Click to upload a product photo</span>
+          <span class="iu-hint">JPG / PNG — auto-optimized</span>
+        </div>
+        <button type="button" id="pf-img-remove" class="image-remove-btn" style="display:none;" onclick="removeProductImage(event)">✕ Remove</button>
+      </div>
+      <input type="file" id="pf-img-file" accept="image/*" style="display:none;" onchange="handleProductImageUpload(event)">
+      <input type="hidden" id="pf-img">
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-field"><label>Product Name</label><input id="pf-name" type="text"></div>
+      <div class="form-field"><label>Brand</label>
+        <select id="pf-brand"></select>
+      </div>
+      <div class="form-field"><label>Category</label>
+        <select id="pf-category"><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select>
+      </div>
+      <div class="form-field"><label>Sub Category</label><input id="pf-sub" type="text" placeholder="e.g. Shirts"></div>
+      <div class="form-field"><label>Gender</label><input id="pf-gender" type="text" placeholder="Men / Women / Boys / Girls"></div>
+      <div class="form-field"><label>Age Group</label><input id="pf-age" type="text" placeholder="Adult / Kids"></div>
+      <div class="form-field"><label>Price (Rs)</label><input id="pf-price" type="number"></div>
+      <div class="form-field"><label>Discount %</label><input id="pf-discount" type="number" value="0"></div>
+      <div class="form-field"><label>Stock Quantity</label><input id="pf-stock" type="number"></div>
+      <div class="form-field"><label>Material</label><input id="pf-material" type="text"></div>
+      <div class="form-field"><label>Sizes (comma separated)</label><input id="pf-sizes" type="text" placeholder="S,M,L,XL"></div>
+      <div class="form-field"><label>Colors (comma separated hex)</label><input id="pf-colors" type="text" placeholder="#1c1b19,#6b1e23"></div>
+    </div>
+    <div class="form-field"><label>Description</label><textarea id="pf-desc" rows="3"></textarea></div>
+    <div class="form-grid-2">
+      <label><input type="checkbox" id="pf-featured"> Featured Product</label>
+      <label><input type="checkbox" id="pf-new"> New Arrival</label>
+      <label><input type="checkbox" id="pf-best"> Best Seller</label>
+    </div>
+    <div style="display:flex; gap:12px; margin-top:20px;">
+      <button class="btn btn-outline btn-block" onclick="closeProductModal()">Cancel</button>
+      <button class="btn btn-primary btn-block" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/admin-auth.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

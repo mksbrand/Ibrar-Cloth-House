@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrar Cloth House — Premium Clothing</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-mark">Ibrar Cloth House</div>
+  <div class="thread"></div>
+</div>
+
+<div class="topbar">Free alterations on all traditional wear · Visit our store for a personal fitting</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand-name"><img src="assets/logo.png" alt="Ibrar Cloth House logo" class="brand-logo-img">Ibrar <span>Cloth House</span></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="products.html?category=men">Men</a></li>
+        <li><a href="products.html?category=women">Women</a></li>
+        <li><a href="products.html?category=kids">Kids</a></li>
+        <li><a href="products.html?category=Blankets">Blankets</a></li>
+        <li><a href="products.html?category=bedsheets">Bed Sheets</a></li>
+        <li><a href="brands.html">Brands</a></li>
+        <li><a href="products.html?filter=new">New Arrivals</a></li>
+        <li><a href="products.html?filter=sale">Sale</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <input type="text" id="search-input" placeholder="Search products…">
+      <a href="wishlist.html" class="icon-btn">♡<span class="badge" id="wish-count">0</span></a>
+      <a href="cart.html" class="icon-btn">🛍<span class="badge" id="cart-count">0</span></a>
+      <a href="account.html" class="icon-btn" id="account-nav-link" title="Login / Sign Up">👤</a>
+      <a href="admin/index.html" class="icon-btn" title="Admin Login">🛠</a>
+      <button class="hamburger">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="promo-strip">🧵 <strong>New:</strong> Blankets &amp; Bed Sheets are now in stock — flat 10% off traditional wear this week</div>
+
+<section class="hero">
+  <div class="hero-logo-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Est. Best Classic Fabric&amp; Ready-to-Wear</span>
+      <h1>Clothing cut with <em>intention</em>, worn with pride.</h1>
+      <p>Discover premium menswear, womenswear and kidswear from the brands you trust — curated by Ibrar Cloth House.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-gold">Shop the Collection</a>
+        <a href="products.html?filter=new" class="btn btn-outline" style="border-color: var(--ivory); color: var(--ivory);">New Arrivals</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Shop by Category</span>
+      <h2>Find your fit</h2>
+      <p>From tailored menswear to festive kidswear — every category, one destination.</p>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-tile reveal" href="products.html?category=men">
+        <div class="bg" style="background:url('https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=500&q=80') center/cover;"></div>
+        <div class="overlay"></div>
+        <div><span>12 Collections</span><h3>Men's Clothing</h3></div>
+      </a>
+      <a class="cat-tile reveal" href="products.html?category=women">
+        <div class="bg" style="background:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80') center/cover;"></div>
+        <div class="overlay"></div>
+        <div><span>12 Collections</span><h3>Women's Clothing</h3></div>
+      </a>
+      <a class="cat-tile reveal" href="products.html?category=kids">
+        <div class="bg" style="background:url('https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500&q=80') center/cover;"></div>
+        <div class="overlay"></div>
+        <div><span>Boys &amp; Girls</span><h3>Kids Clothing</h3></div>
+      </a>
+      <a class="cat-tile reveal" href="products.html?category=Blankets">
+        <div class="bg" style="background:url('https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=500&q=80') center/cover;"></div>
+        <div class="overlay"></div>
+        <div><span>Handwoven</span><h3>Blankets</h3></div>
+      </a>
+      <a class="cat-tile reveal" href="products.html?category=bedsheets">
+        <div class="bg" style="background:url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500&q=80') center/cover;"></div>
+        <div class="overlay"></div>
+        <div><span>Home &amp; Bedding</span><h3>Bed Sheets</h3></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--ivory-dim);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Handpicked</span>
+      <h2>Featured Products</h2>
+    </div>
+    <div class="product-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="seam reveal"></div>
+    <div class="section-head reveal">
+      <span class="eyebrow">Most Loved</span>
+      <h2>Best Sellers</h2>
+    </div>
+    <div class="product-grid" id="bestseller-grid"></div>
+  </div>
+</section>
+
+<section style="background:var(--ivory-dim);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Partners</span>
+      <h2>Shop by Brand</h2>
+    </div>
+    <div class="brand-grid" id="brand-grid-home"></div>
+    <div style="text-align:center; margin-top:32px;">
+      <a href="brands.html" class="btn btn-outline">View All Brands</a>
+    </div>
+  </div>
+</section>
+
+<div class="brand-marquee">
+  <div class="brand-marquee-track" id="marquee-track"></div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What Our Customers Say</span>
+      <h2>Loved by Shoppers Across Pakistan</h2>
+    </div>
+    <div class="testimonial-grid" id="testimonial-grid"></div>
+    <div style="text-align:center; margin-top:32px;">
+      <a href="reviews.html" class="btn btn-gold">Read All Reviews</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-name" style="color:var(--ivory); margin-bottom:14px;">Ibrar <span style="color:var(--gold-bright)">Cloth House</span></div>
+        <p style="color:rgba(247,243,236,0.6); max-width:320px; font-size:0.88rem;">Premium ready-to-wear for the whole family — quality fabric, honest pricing, local craftsmanship.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="WhatsApp">wa</a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Shop All</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li><li><a href="track-order.html">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="products.html?category=men">Men's Clothing</a></li>
+          <li><a href="products.html?category=women">Women's Clothing</a></li>
+          <li><a href="products.html?category=kids">Kids Clothing</a></li>
+          <li><a href="products.html?category=Blankets">Blankets</a></li>
+          <li><a href="products.html?category=bedsheets">Bed Sheets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Brands</h5>
+        <ul>
+          <li><a href="brands.html">All Brands</a></li>
+          <li><a href="products.html?brand=Khaadi">Khaadi</a></li>
+          <li><a href="products.html?brand=Outfitters">Outfitters</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ibrar Cloth House. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const products = DB.getProducts();
+  document.getElementById("featured-grid").innerHTML =
+    products.filter(p => p.featured).slice(0,4).map(productCardHTML).join("") || "<p>No featured products yet.</p>";
+  document.getElementById("bestseller-grid").innerHTML =
+    products.filter(p => p.bestSeller).slice(0,4).map(productCardHTML).join("") || "<p>No best sellers yet.</p>";
+  document.getElementById("brand-grid-home").innerHTML =
+    DB.getActiveBrandNames().slice(0,6).map(b => `<a class="brand-card reveal" href="products.html?brand=${encodeURIComponent(b)}">${b}</a>`).join("");
+
+  // Marquee: duplicate list once so the scroll loop is seamless
+  const marqueeNames = DB.getActiveBrandNames();
+  document.getElementById("marquee-track").innerHTML =
+    marqueeNames.concat(marqueeNames).map(b => `<span>${b}</span>`).join("");
+
+  // Homepage testimonials (top 3 store reviews)
+  document.getElementById("testimonial-grid").innerHTML =
+    DB.getStoreReviews().slice(0,3).map(r => `
+      <div class="testimonial-card reveal">
+        <div class="testimonial-head">
+          <div class="testimonial-avatar">${r.name.charAt(0)}</div>
+          <div>
+            <div class="testimonial-name">${r.name}</div>
+            <div class="testimonial-loc">${r.location || ""}</div>
+          </div>
+        </div>
+        <span class="stars">${starString(r.rating)}</span>
+        <p style="margin-top:8px;">${r.comment}</p>
+      </div>`).join("");
+</script>
+</body>
+</html>

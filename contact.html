@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Ibrar Cloth House</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">Ibrar Cloth House</div><div class="thread"></div></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand-name"><img src="assets/logo.png" alt="Ibrar Cloth House logo" class="brand-logo-img">Ibrar <span>Cloth House</span></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html?category=men">Men</a></li>
+        <li><a href="products.html?category=women">Women</a></li>
+        <li><a href="products.html?category=kids">Kids</a></li>
+        <li><a href="products.html?category=Blankets">Blankets</a></li>
+        <li><a href="products.html?category=bedsheets">Bed Sheets</a></li>
+        <li><a href="brands.html">Brands</a></li>
+        <li><a href="products.html?filter=new">New Arrivals</a></li>
+        <li><a href="products.html?filter=sale">Sale</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <input type="text" id="search-input" placeholder="Search products…">
+      <a href="wishlist.html" class="icon-btn">♡<span class="badge" id="wish-count">0</span></a>
+      <a href="cart.html" class="icon-btn">🛍<span class="badge" id="cart-count">0</span></a>
+      <a href="account.html" class="icon-btn" id="account-nav-link" title="Login / Sign Up">👤</a>
+      <a href="admin/index.html" class="icon-btn" title="Admin Login">🛠</a>
+      <button class="hamburger">☰</button>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Contact Us</h2>
+      <p>Questions about an order, a fabric, or a fitting? Send us a message and we'll get back to you personally.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="info-card reveal">
+        <h4 style="margin-bottom:18px;">Visit or Reach Us</h4>
+        <p style="margin-bottom:10px;">📍 Main Bazar Kot Moman Sargodha, Pakistan</p>
+        <p style="margin-bottom:10px;">📞 +92 328 5279165</p>
+        <p style="margin-bottom:10px;">💬 WhatsApp: <a href="https://wa.me/923285279165" target="_blank" style="color:var(--maroon); font-weight:600;">+92 328 5279165</a></p>
+        <p style="margin-bottom:20px;">✉️ ibrarclothhouse165@gmail.com</p>
+        <div class="map-embed-wrap" style="border-radius:var(--radius-lg); overflow:hidden; margin-bottom:14px;">
+          <iframe
+            src="https://www.google.com/maps?q=Main+Bazar+Kot+Momin+Sargodha+Pakistan&output=embed"
+            width="100%" height="260" style="border:0; display:block;" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Ibrar Cloth House location">
+          </iframe>
+        </div>
+        <a href="https://share.google/dWZKu95AsP51G9lsf" target="_blank" rel="noopener" class="btn btn-outline btn-block">📍 Open in Google Maps</a>
+        <div class="social-row" style="margin-top:20px; justify-content:flex-start;">
+          <a href="#" aria-label="Facebook" style="border-color:rgba(28,27,25,0.15);">f</a>
+          <a href="#" aria-label="Instagram" style="border-color:rgba(28,27,25,0.15);">ig</a>
+          <a href="https://wa.me/923285279165" target="_blank" aria-label="WhatsApp" style="border-color:rgba(28,27,25,0.15);">wa</a>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal">
+        <h4 style="margin-bottom:18px;">Send Us a Message</h4>
+        <form id="contact-form">
+          <div class="form-grid-2">
+            <div class="form-field"><label>Your Name</label><input type="text" id="cf-name" required placeholder="e.g. Ahmed Raza"></div>
+            <div class="form-field"><label>Email Address</label><input type="email" id="cf-email" required placeholder="you@example.com"></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field"><label>Phone Number</label><input type="tel" id="cf-phone" placeholder="03XX-XXXXXXX"></div>
+            <div class="form-field"><label>Subject</label><input type="text" id="cf-subject" placeholder="e.g. Order Inquiry"></div>
+          </div>
+          <div class="form-field"><label>Message</label><textarea id="cf-message" rows="5" required placeholder="How can we help you?"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block" id="cf-submit-btn">Send Message</button>
+          <div class="contact-status" id="cf-status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-name" style="color:var(--ivory); margin-bottom:14px;">Ibrar <span style="color:var(--gold-bright)">Cloth House</span></div>
+        <p style="color:rgba(247,243,236,0.6); max-width:320px; font-size:0.88rem;">Premium ready-to-wear for the whole family — quality fabric, honest pricing, local craftsmanship.</p>
+        <div class="social-row"><a href="#">f</a><a href="#">ig</a><a href="https://wa.me/923285279165" target="_blank">wa</a></div>
+      </div>
+      <div><h5>Quick Links</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="products.html">Shop All</a></li>
+        <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="track-order.html">Track Order</a></li>
+      </ul></div>
+      <div><h5>Categories</h5><ul>
+        <li><a href="products.html?category=men">Men's Clothing</a></li>
+        <li><a href="products.html?category=women">Women's Clothing</a></li>
+        <li><a href="products.html?category=kids">Kids Clothing</a></li>
+        <li><a href="products.html?category=Blankets">Blankets</a></li>
+        <li><a href="products.html?category=bedsheets">Bed Sheets</a></li>
+      </ul></div>
+      <div><h5>Brands</h5><ul>
+        <li><a href="brands.html">All Brands</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ibrar Cloth House. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // EmailJS wiring — sends the contact form straight to the store's inbox
+  (function(){
+    emailjs.init({ publicKey: "flG3J47Zu6wbJAuFm" });
+  })();
+
+  document.getElementById("contact-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    const btn = document.getElementById("cf-submit-btn");
+    const status = document.getElementById("cf-status");
+    const name = document.getElementById("cf-name").value.trim();
+    const email = document.getElementById("cf-email").value.trim();
+    const phone = document.getElementById("cf-phone").value.trim();
+    const subject = document.getElementById("cf-subject").value.trim() || "Website Inquiry";
+    const message = document.getElementById("cf-message").value.trim();
+
+    if(!name || !email || !message){
+      status.textContent = "Please fill in your name, email, and message.";
+      status.className = "contact-status show err";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.classList.add("btn-sending");
+    btn.textContent = " Sending…";
+    status.className = "contact-status";
+
+    emailjs.send("service_ffpccxu", "template_mkv8jno", {
+      from_name: name,
+      from_email: email,
+      phone: phone,
+      subject: subject,
+      message: message,
+      to_email: "ibrarclothhouse165@gmail.com"
+    }).then(function(){
+      status.textContent = "✓ Message sent — we'll get back to you soon!";
+      status.className = "contact-status show ok";
+      document.getElementById("contact-form").reset();
+      showToast("Message sent successfully!");
+    }).catch(function(err){
+      status.textContent = "Something went wrong sending your message. Please try WhatsApp instead, or try again in a moment.";
+      status.className = "contact-status show err";
+      console.error("EmailJS error:", err);
+    }).finally(function(){
+      btn.disabled = false;
+      btn.classList.remove("btn-sending");
+      btn.textContent = "Send Message";
+    });
+  });
+</script>
+</body>
+</html>

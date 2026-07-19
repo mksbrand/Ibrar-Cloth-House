@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — Ibrar Cloth House</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="login-shell">
+  <div class="login-orbit"></div>
+  <div class="login-card">
+    <div class="login-crest">IC</div>
+    <div class="brand-name" style="margin-bottom:6px; justify-content:center;">Ibrar <span>Cloth House</span></div>
+    <p class="login-sub">Admin Control Panel</p>
+
+    <div class="form-field" style="text-align:left;">
+      <label>Password</label>
+      <input type="password" id="admin-pass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') tryLogin()" autofocus>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="tryLogin()">Log In</button>
+    <p id="login-error" class="login-error">Incorrect password. Please try again.</p>
+    <p style="margin-top:24px;"><a href="../index.html" style="font-size:0.82rem; color:var(--stone);">← Back to store</a></p>
+  </div>
+</div>
+
+<script src="../js/admin-auth.js"></script>
+<script>
+  function tryLogin(){
+    const val = document.getElementById("admin-pass").value;
+    if(AdminAuth.checkPassword(val) || AdminAuth.checkSecret(val)){
+      sessionStorage.setItem("icg_admin_auth", "true");
+      window.location.href = "dashboard.html";
+    }else{
+      document.getElementById("login-error").classList.add("show");
+    }
+  }
+</script>
+</body>
+</html>
